@@ -21,7 +21,10 @@ async def process_document_endpoint(background_tasks: BackgroundTasks, file: Upl
     pdf_bytes=await file.read()
 
     await insert_job(job_id)
-    background_tasks.add_task(process_document, job_id, pdf_bytes)
+    if job_queue is not None:
+        job_queue.enqueue(process_document, job_id, pdf_bytes, job_timeout=240)
+    else:
+        background_tasks.add_task(process_document, job_id, pdf_bytes)
 
     return {"job_id": job_id,"status": "processing"}
 

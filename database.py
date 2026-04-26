@@ -1,7 +1,8 @@
 import aiosqlite
 import json
+import os
 
-DB_PATH = "jobs.db"
+DB_PATH = os.getenv("DB_PATH", "jobs.db")
 
 async def init_db():
     async with aiosqlite.connect(DB_PATH) as db:
