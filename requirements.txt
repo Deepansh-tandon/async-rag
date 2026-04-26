@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+pymupdf
+groq
+aiosqlite
+redis
+rq
+python-dotenv
